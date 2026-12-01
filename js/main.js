@@ -68,8 +68,12 @@ document.querySelectorAll('[data-swipe]').forEach(s => {
 });
 
 // Reveal: [data-rv] fades up when 15% visible (once)
-const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll('[data-rv]').forEach(el => rv.observe(el));
+// Cards inside a sideways row (packs on phone) reveal together with their row, so the cards off to the right never lag behind
+const ROW = '.packs__track, .rt__track, .swipe__track';
+const rv = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const t = e.target; (t.matches(ROW) ? t.querySelectorAll('[data-rv]') : [t]).forEach(x => x.classList.add('in')); rv.unobserve(t); }), { threshold: .15 });
+const rows = new Set();
+document.querySelectorAll('[data-rv]').forEach(el => { const row = el.parentElement.closest(ROW); if (row) rows.add(row); else rv.observe(el); });
+rows.forEach(r => rv.observe(r));
 
 // Sticky order bar (phone) + floating WhatsApp (desktop) after the hero order button, hidden over the final CTA and footer
 const anchor = document.querySelector('[data-sticky-anchor]'), sticky = document.querySelector('[data-sticky]'), fab = document.querySelector('[data-fab]');

@@ -555,6 +555,9 @@ h2, h3 { text-wrap: balance; }
 @media (min-width: 1024px) { .addon { max-width: none; } }
 .pack .btn--waline { margin-top: 0; }
 
+/* phone: the pack row appears as one piece (no stagger), so the cards off to the right never lag (Abdullah 2026-12-01) */
+@media (max-width: 767px) { .js .packs__track .pack:nth-child(2), .js .packs__track .pack:nth-child(3) { transition-delay: 0s; } }
+
 
 /* ===== 06-inside.css ===== */
 /* ---------- 3. Inside the bottle (signature) ---------- */
@@ -980,8 +983,8 @@ h2, h3 { text-wrap: balance; }
 
 /* review-02 fixes */
 @media (max-width: 767px) {
-  .story__photo { aspect-ratio: 16 / 10; }
-  .story__photo img { object-position: 50% 22%; }
+  .story__photo { aspect-ratio: 4 / 5; } /* whole head, beard and shoulders show (Abdullah 2026-12-01; 16:10 cut his head) */
+  .story__photo img { object-position: 50% 0%; }
   .story__badges { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
   .story__badges::-webkit-scrollbar { display: none; }
   .story__badges li { flex: none; white-space: nowrap; }
